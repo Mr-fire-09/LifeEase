@@ -17,8 +17,12 @@ export default function HabitTracker() {
   });
 
   const { data: habitLogs } = useQuery({
-    queryKey: ["/api/habits/logs"],
-    queryParams: { date: today },
+    queryKey: ["/api/habits/logs", today],
+    queryFn: async () => {
+      const response = await fetch(`/api/habits/logs?date=${today}`);
+      if (!response.ok) throw new Error("Failed to fetch habit logs");
+      return response.json();
+    },
   });
 
   const logHabitMutation = useMutation({

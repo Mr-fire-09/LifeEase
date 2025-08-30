@@ -127,6 +127,13 @@ export default function Landing() {
             </p>
           </div>
         </div>
+
+        {/* Developer Credit */}
+        <div className="mt-16 pt-8 border-t border-border">
+          <p className="text-center text-sm text-muted-foreground">
+            Developed with ❤️ by <span className="font-semibold text-foreground">Neeraj Singh</span>
+          </p>
+        </div>
       </div>
     </div>
   );

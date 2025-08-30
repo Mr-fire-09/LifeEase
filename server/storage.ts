@@ -40,7 +40,7 @@ export interface IStorage {
     totalTasks: number;
     completedTasks: number;
     pendingTasks: number;
-    overduetasks: number;
+    overdueTasks: number;
   }>;
   
   // Habit operations
@@ -227,7 +227,11 @@ export class DatabaseStorage implements IStorage {
       .where(eq(habitLogs.userId, userId));
     
     if (date) {
-      query.where(and(eq(habitLogs.userId, userId), eq(habitLogs.date, date)));
+      return await db
+        .select()
+        .from(habitLogs)
+        .where(and(eq(habitLogs.userId, userId), eq(habitLogs.date, date)))
+        .orderBy(desc(habitLogs.date));
     }
     
     return await query.orderBy(desc(habitLogs.date));
